@@ -1,16 +1,25 @@
+
 using UnityEngine;
 using MoreMountains.CorgiEngine;
 
 [CreateAssetMenu(menuName = "Cardfl/Effects/Heal")]
 public class HealEffect : EffectData
 {
-    public float amount = 10f;
+    [Min(0)] public float amount = 10f;
 
     public override void Apply(SkillContext context)
     {
-        var health = context.Target.GetComponent<Health>();
+        if (context == null ||
+            context.Caster == null ||
+            context.Target == null)
+            return;
 
-        if (health == null)
+        Health health =
+            context.Target.GetComponentInParent<Health>();
+
+        if (health == null ||
+            !health.isActiveAndEnabled ||
+            health.CurrentHealth <= 0)
             return;
 
         health.GetHealth(amount, context.Caster);

@@ -1,83 +1,125 @@
+
 using UnityEngine;
 using MoreMountains.CorgiEngine;
 
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
-
+[RequireComponent(typeof(PreparedCardStorage))]
 public class SkillCaster : MonoBehaviour
 {
-    [SerializeField] private ManaSystem mana;
-    [SerializeField]
-    private SkillData[] slots =
-        new SkillData[6];
-
     [SerializeField] private LayerMask enemyMask;
+
+    [SerializeField, Min(0)]
+    private float globalCooldown = 1f;
+
+    private float cooldownRemaining;
+    private bool isCasting;
+
+    private Character character;
+    private Health casterHealth;
+    private PreparedCardStorage storage;
+
+    public float GlobalCooldown => globalCooldown;
+    public float CooldownRemaining => cooldownRemaining;
+    public bool IsCasting => isCasting;
+
+    public bool IsReady =>
+        cooldownRemaining <= 0f && !isCasting;
 
     private void Awake()
     {
-        if (mana == null)
-            mana = GetComponent<ManaSystem>();
+        character = GetComponent<Character>();
+        casterHealth = GetComponent<Health>();
+        storage = GetComponent<PreparedCardStorage>();
     }
 
     private void Update()
     {
-        for (int i = 0; i < 6; i++)
-        {
-#if ENABLE_INPUT_SYSTEM
-            var keyboard = Keyboard.current;
-
-            if (keyboard != null &&
-                keyboard[(Key)((int)Key.Digit1 + i)]
-                .wasPressedThisFrame)
-            {
-                TryCast(i);
-            }
-#elif ENABLE_LEGACY_INPUT_MANAGER
-            if (Input.GetKeyDown(
-                (KeyCode)((int)KeyCode.Alpha1 + i)))
-            {
-                TryCast(i);
-            }
-#endif
-        }
+        cooldownRemaining = Mathf.Max(
+            0f,
+            cooldownRemaining - Time.deltaTime
+        );
     }
 
-    public void TryCast(int index)
+    public bool CanCast()
     {
-        if (mana == null ||
-            index < 0 || index >= slots.Length)
-            return;
+        if (!isActiveAndEnabled ||
+            !IsReady ||
+            storage == null)
+            return false;
 
-        if (GameClock.Instance != null &&
-            GameClock.Instance.IsPaused)
-            return;
+        if (Time.timeScale <= 0f)
+            return false;
 
-        SkillData skill = slots[index];
+        if (GameManager.HasInstance &&
+            GameManager.Instance.Paused)
+            return false;
+
+        if (casterHealth == null ||
+            casterHealth.CurrentHealth <= 0)
+            return false;
+
+        if (character == null ||
+            character.ConditionState == null)
+            return false;
+
+        return character.ConditionState.CurrentState ==
+            CharacterStates.CharacterConditions.Normal;
+    }
+
+    public bool TryCast(int index)
+    {
+        if (!CanCast())
+            return false;
+
+        SkillData skill = storage.GetCard(index);
 
         if (skill == null ||
             skill.effects == null ||
             skill.effects.Length == 0)
-            return;
+            return false;
+
+        // Targeting se duoc bo sung o Phase 06.
+        if (skill.requiresTargeting)
+            return false;
+
+        foreach (var effect in skill.effects)
+        {
+            if (effect == null)
+                return false;
+        }
 
         GameObject target = ResolveTarget(skill);
 
         if (target == null)
-            return;
+            return false;
 
-        if (!mana.TrySpend(skill.manaCost))
-            return;
-
-        var context = new SkillContext
+        SkillContext context = new SkillContext
         {
             Caster = gameObject,
             Target = target
         };
 
-        foreach (var effect in skill.effects)
+        isCasting = true;
+
+        try
         {
-            if (effect != null)
+            if (!storage.RemoveAt(index))
+                return false;
+
+            cooldownRemaining = globalCooldown;
+
+            foreach (var effect in skill.effects)
+            {
+                if (context.Target == null)
+                    break;
+
                 effect.Apply(context);
+            }
+
+            return true;
+        }
+        finally
+        {
+            isCasting = false;
         }
     }
 
@@ -86,7 +128,10 @@ public class SkillCaster : MonoBehaviour
         if (skill.targetMode == SkillTargetMode.Self)
             return gameObject;
 
-        var hits = Physics2D.OverlapCircleAll(
+        if (skill.targetMode != SkillTargetMode.NearestEnemy)
+            return null;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
             transform.position,
             skill.range,
             enemyMask
@@ -95,23 +140,25 @@ public class SkillCaster : MonoBehaviour
         Health nearest = null;
         float minDistance = float.MaxValue;
 
-        foreach (var hit in hits)
+        foreach (Collider2D hit in hits)
         {
-            var health = hit.GetComponentInParent<Health>();
+            Health health =
+                hit.GetComponentInParent<Health>();
 
             if (health == null ||
+                health == casterHealth ||
+                !health.isActiveAndEnabled ||
                 health.CurrentHealth <= 0)
                 continue;
 
-            float distance = Vector2.Distance(
-                transform.position,
-                health.transform.position
-            );
+            float distance =
+                (health.transform.position -
+                 transform.position).sqrMagnitude;
 
             if (distance < minDistance)
             {
-                minDistance = distance;
                 nearest = health;
+                minDistance = distance;
             }
         }
 
@@ -119,4 +166,26 @@ public class SkillCaster : MonoBehaviour
             ? nearest.gameObject
             : null;
     }
+
+    public void ResetCooldown()
+    {
+        cooldownRemaining = 0f;
+    }
+
+#if UNITY_EDITOR
+    [SerializeField] private int testCardIndex;
+
+    [ContextMenu("Test/Cast Card")]
+    private void TestCast()
+    {
+        if (!Application.isPlaying)
+            return;
+
+        Debug.Log(
+            TryCast(testCardIndex)
+                ? "Card used"
+                : "Cannot cast card"
+        );
+    }
+#endif
 }
