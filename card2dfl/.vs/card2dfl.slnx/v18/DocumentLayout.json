@@ -1,0 +1,136 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\unity\\card2dfl\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\skills\\skilldata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\skills\\skilldata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\effects\\healeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\effects\\healeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\effects\\damageeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\effects\\damageeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\effects\\effectdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\effects\\effectdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\effects\\skillcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\effects\\skillcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\mana\\manasystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\mana\\manasystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|d:\\unity\\card2dfl\\assets\\mygame\\scripts\\core\\gameclock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B61159EC-85EA-FDB7-74DA-ADDEFE7E23BC}|Cardfl.Game.csproj|solutionrelative:assets\\mygame\\scripts\\core\\gameclock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SkillData.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Skills\\SkillData.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Skills\\SkillData.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Skills\\SkillData.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Skills\\SkillData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:35:02.308Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HealEffect.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\HealEffect.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Effects\\HealEffect.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\HealEffect.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Effects\\HealEffect.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:32:07.664Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DamageEffect.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\DamageEffect.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Effects\\DamageEffect.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\DamageEffect.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Effects\\DamageEffect.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAA7wBcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:31:44.063Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EffectData.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\EffectData.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Effects\\EffectData.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\EffectData.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Effects\\EffectData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:29:51.083Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SkillContext.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\SkillContext.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Effects\\SkillContext.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Effects\\SkillContext.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Effects\\SkillContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:29:01.816Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ManaSystem.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Mana\\ManaSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Mana\\ManaSystem.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Mana\\ManaSystem.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Mana\\ManaSystem.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAowDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:19:09.432Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GameClock.cs",
+              "DocumentMoniker": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Core\\GameClock.cs",
+              "RelativeDocumentMoniker": "Assets\\MyGame\\Scripts\\Core\\GameClock.cs",
+              "ToolTip": "D:\\unity\\card2dfl\\Assets\\MyGame\\Scripts\\Core\\GameClock.cs",
+              "RelativeToolTip": "Assets\\MyGame\\Scripts\\Core\\GameClock.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T02:15:35.229Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
